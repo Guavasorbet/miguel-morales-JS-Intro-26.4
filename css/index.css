@@ -128,3 +128,30 @@ section {
   background-color: #22c55e;
   color: #0a0f0a;
 }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #1f3a1f;
+  color: #7fa37f;
+}
+
+/* Skills: Flexbox tags */
+#Skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+#Skills li {
+  background-color: #111a11;
+  border: 1px solid #22c55e;
+  border-radius: 6px;
+  padding: 8px 16px;
+  color: #86efac;
+  font-weight: 600;
+}
