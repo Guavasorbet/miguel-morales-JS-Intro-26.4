@@ -35,3 +35,43 @@ for (let i = 0; i < skills.length; i++) {
   skill.innerText = skills[i];
   skillsList.appendChild(skill);
 }
+
+// ----- Message Form -----
+const messageForm = document.querySelector('form[name="leave_message"]');
+
+messageForm.addEventListener("submit", function (event) {
+  // Stop the page from refreshing
+  event.preventDefault();
+
+  // Get the values the user typed
+  const usersName = event.target.usersName.value;
+  const usersEmail = event.target.usersEmail.value;
+  const usersMessage = event.target.usersMessage.value;
+
+  console.log(usersName, usersEmail, usersMessage);
+
+  // Display the message in the Messages list
+  const messageSection = document.getElementById("messages");
+  const messageList = messageSection.querySelector("ul");
+
+  const newMessage = document.createElement("li");
+  newMessage.innerHTML = `
+    <a href="mailto:${usersEmail}">${usersName}</a>:
+    <span>${usersMessage}</span>
+  `;
+
+  // Remove button
+  const removeButton = document.createElement("button");
+  removeButton.innerText = "remove";
+  removeButton.type = "button";
+  removeButton.addEventListener("click", function () {
+    const entry = removeButton.parentNode;
+    entry.remove();
+  });
+
+  newMessage.appendChild(removeButton);
+  messageList.appendChild(newMessage);
+
+  // Clear the form
+  messageForm.reset();
+});

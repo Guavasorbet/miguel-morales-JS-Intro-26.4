@@ -155,3 +155,110 @@ footer {
   color: #86efac;
   font-weight: 600;
 }
+
+/* ----- Message Form ----- */
+form[name="leave_message"] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+form[name="leave_message"] br {
+  display: none;
+}
+
+form label {
+  color: #86efac;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+form input,
+form textarea {
+  background-color: #111a11;
+  color: #d1e7d1;
+  border: 1px solid #22c55e;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+form input:focus,
+form textarea:focus {
+  outline: 2px solid #86efac;
+}
+
+/* Buttons */
+form button,
+#messages button {
+  background-color: #22c55e;
+  color: #0a0f0a;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+form button {
+  padding: 12px;
+  font-size: 1rem;
+  margin-top: 12px;
+}
+
+form button:hover,
+#messages button:hover {
+  background-color: #86efac;
+}
+
+/* ----- Messages list ----- */
+#messages ul {
+  list-style: none;
+  padding: 0;
+}
+
+#messages li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #111a11;
+  border-left: 4px solid #22c55e;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+#messages a {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+#messages span {
+  flex: 1;
+}
+
+#messages button {
+  padding: 6px 12px;
+}
+
+/* ----- Mobile: bigger tap targets ----- */
+@media (max-width: 600px) {
+  form input,
+  form textarea,
+  form button {
+    font-size: 1.1rem;
+    padding: 14px;
+  }
+
+  #messages button {
+    padding: 10px 16px;
+  }
+}
