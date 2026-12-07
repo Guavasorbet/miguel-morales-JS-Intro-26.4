@@ -75,3 +75,35 @@ messageForm.addEventListener("submit", function (event) {
   // Clear the form
   messageForm.reset();
 });
+
+// ----- Projects (Fetch API) -----
+fetch("https://api.github.com/users/Guavasorbet/repos")
+  .then(function (response) {
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+    return response.json();
+  })
+  .then(function (data) {
+    const repositories = data;
+    console.log(repositories);
+
+    const projectSection = document.getElementById("Projects");
+    const projectList = projectSection.querySelector("ul");
+
+    for (let i = 0; i < repositories.length; i++) {
+      const project = document.createElement("li");
+      project.innerText = repositories[i].name;
+      projectList.appendChild(project);
+    }
+  })
+  .catch(function (error) {
+    console.error("Error fetching repositories:", error);
+
+    const projectSection = document.getElementById("Projects");
+    const errorMessage = document.createElement("p");
+    errorMessage.innerText = "Sorry, my projects couldn't be loaded right now. Please try again later.";
+    projectSection.appendChild(errorMessage);
+  });
+ 
+  

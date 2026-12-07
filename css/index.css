@@ -262,3 +262,41 @@ form button:hover,
     padding: 10px 16px;
   }
 }
+
+/* ----- Projects (from GitHub API) ----- */
+#Projects ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+#Projects li {
+  background-color: #111a11;
+  border: 1px solid #22c55e;
+  border-radius: 6px;
+  padding: 14px 16px;
+  color: #86efac;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#Projects li:hover {
+  background-color: #1f3a1f;
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 800px) {
+  #Projects ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phone: 1 column */
+@media (max-width: 500px) {
+  #Projects ul {
+    grid-template-columns: 1fr;
+  }
+}
+
