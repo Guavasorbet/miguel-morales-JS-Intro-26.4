@@ -48,8 +48,6 @@ messageForm.addEventListener("submit", function (event) {
   const usersEmail = event.target.usersEmail.value;
   const usersMessage = event.target.usersMessage.value;
 
-  console.log(usersName, usersEmail, usersMessage);
-
   // Display the message in the Messages list
   const messageSection = document.getElementById("messages");
   const messageList = messageSection.querySelector("ul");
