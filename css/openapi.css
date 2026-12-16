@@ -1,0 +1,86 @@
+/* ----- Dog API page ----- */
+#dog-api {
+  text-align: center;
+}
+
+/* Buttons */
+.api-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.api-buttons button {
+  background-color: #22c55e;
+  color: #0a0f0a;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.api-buttons button:hover {
+  background-color: #86efac;
+}
+
+.api-buttons button:focus {
+  outline: 2px solid #86efac;
+  outline-offset: 3px;
+}
+
+/* Random dog photo */
+.dog-photo {
+  max-width: 100%;
+  max-height: 450px;
+  border: 3px solid #22c55e;
+  border-radius: 8px;
+}
+
+/* Breed list */
+.breed-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.breed-list li {
+  background-color: #111a11;
+  border: 1px solid #1f3a1f;
+  border-radius: 6px;
+  padding: 8px;
+  color: #d1e7d1;
+  text-transform: capitalize;
+}
+
+/* Error message */
+.error {
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  .breed-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phone */
+@media (max-width: 500px) {
+  .api-buttons button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+  }
+
+  .breed-list {
+    grid-template-columns: 1fr;
+  }
+}
